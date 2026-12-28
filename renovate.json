@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.crow\\.jsonnet$/"
+      ],
+      "matchStrings": [
+        "local upstreamRef = '(?<currentValue>\\d{4}\\.\\d{2}\\.\\d{2}\\.[0-9a-f]+)'"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "cheeaun/phanpy",
+      "versioningTemplate": "regex:^(?<major>\\d{4})\\.(?<minor>\\d{2})\\.(?<patch>\\d{2})\\.(?<build>[0-9a-f]+)$"
+    }
+  ]
+}
